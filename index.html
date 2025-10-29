@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusPages - University Bookstore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for both themes */
+        :root {
+            /* Default Dark Theme Variables */
+            --primary: #6C63FF;
+            --secondary: #4A44C6;
+            --accent: #FF6B9D;
+            --success: #4CD964;
+            --warning: #FFCC00;
+            --info: #5AC8FA;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            
+            /* Dark theme specific variables */
+            --bg-color: #121212;
+            --surface-color: #1E1E1E;
+            --card-color: #252525;
+            --border-color: #333333;
+            --text-primary: #E0E0E0;
+            --text-secondary: #A0A0A0;
+            --header-bg: var(--surface-color);
+            --footer-bg: var(--card-color);
+        }
+
+        /* Light Theme Variables */
+        body.light-theme {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            
+            /* Light theme specific variables */
+            --bg-color: #ffffff;
+            --surface-color: #f8f9fa;
+            --card-color: #ffffff;
+            --border-color: #dee2e6;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --header-bg: var(--primary);
+            --footer-bg: #212529;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--header-bg);
+            color: var(--text-primary);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a i {
+            margin-right: 5px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Light theme specific header styles */
+        body.light-theme header {
+            color: white;
+            border-bottom: none;
+        }
+
+        body.light-theme .logo i {
+            color: white;
+        }
+
+        body.light-theme nav ul li a {
+            color: white;
+        }
+
+        body.light-theme nav ul li a:hover,
+        body.light-theme nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #3cb152;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #e55a87;
+        }
+
+        /* Light theme button adjustments */
+        body.light-theme .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+
+        body.light-theme .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: 10px;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        body.light-theme .theme-toggle {
+            border: 2px solid white;
+            color: white;
+        }
+
+        body.light-theme .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(30, 30, 30, 0.9)), url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-primary);
+            padding: 5rem 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        body.light-theme .hero {
+            background: linear-gradient(rgba(67, 97, 238, 0.85), rgba(58, 12, 163, 0.9)), url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            border-bottom: none;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light-theme .hero h1 {
+            background: none;
+            -webkit-text-fill-color: white;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .hero p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            box-shadow: var(--shadow);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            font-size: 1rem;
+            background: var(--surface-color);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .search-box input {
+            background: white;
+            color: var(--text-primary);
+        }
+
+        body.light-theme .search-box input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-box button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-box button:hover {
+            background: var(--secondary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: var(--bg-color);
+            transition: var(--transition);
+        }
+
+        body.light-theme .features {
+            background: var(--surface-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        body.light-theme .feature-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* Books Section */
+        .books {
+            padding: 4rem 0;
+            background: var(--surface-color);
+            transition: var(--transition);
+        }
+
+        body.light-theme .books {
+            background: var(--bg-color);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-options select, .currency-selector select {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            background: var(--card-color);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        body.light-theme .filter-options select,
+        body.light-theme .currency-selector select {
+            background: white;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: var(--card-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        body.light-theme .book-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .book-details {
+            padding: 1.5rem;
+        }
+
+        .book-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .book-author {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-price {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        .book-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        /* Currency Selector */
+        .currency-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 1rem;
+        }
+
+        .currency-selector label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        body.light-theme .currency-selector label {
+            color: white;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: var(--surface-color);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            z-index: 1100;
+            padding: 2rem;
+            overflow-y: auto;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        body.light-theme .cart-sidebar {
+            background: var(--card-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            border-radius: 4px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text-primary);
+        }
+
+        .cart-item-author {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+        }
+
+        .quantity {
+            margin: 0 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .cart-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: right;
+            color: var(--text-primary);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-btn:hover {
+            background: #3cb152;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: var(--text-primary);
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        body.light-theme footer {
+            background: var(--footer-bg);
+            color: white;
+            border-top: none;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        body.light-theme .footer-column h3 {
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        body.light-theme .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        body.light-theme .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        body.light-theme .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Overlay for cart and modals */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1050;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--surface-color);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            width: 90%;
+            max-width: 500px;
+            display: none;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        body.light-theme .modal {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            background: var(--card-color);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        body.light-theme .form-group input,
+        body.light-theme .form-group select,
+        body.light-theme .form-group textarea {
+            background: white;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        body.light-theme .form-group input::placeholder,
+        body.light-theme .form-group textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Checkout Page */
+        .checkout-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .checkout-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .checkout-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--card-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .step.completed .step-number {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .step span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .step.active span {
+            color: var(--text-primary);
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        .checkout-section {
+            background: var(--card-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        body.light-theme .checkout-section {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .checkout-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-method {
+            flex: 1;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--surface-color);
+        }
+
+        .payment-method:hover, .payment-method.selected {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        body.light-theme .payment-method {
+            background: var(--surface-color);
+            border: 2px solid var(--border-color);
+        }
+
+        body.light-theme .payment-method h4 {
+            color: var(--text-primary);
+        }
+
+        body.light-theme .payment-method p {
+            color: var(--text-secondary);
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .payment-method h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Sell Books Page */
+        .sell-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .sell-form {
+            background: var(--card-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        body.light-theme .sell-form {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--surface-color);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+
+        body.light-theme .upload-area {
+            background: var(--surface-color);
+            border: 2px dashed var(--border-color);
+        }
+
+        body.light-theme .upload-area p {
+            color: var(--text-secondary);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .upload-area p {
+            color: var(--text-secondary);
+        }
+
+        /* About Page */
+        .about-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .about-section {
+            background: var(--card-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        body.light-theme .about-section {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .about-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .about-section p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .team-member:nth-child(1) .team-member-avatar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        .team-member:nth-child(2) .team-member-avatar {
+            background: linear-gradient(135deg, var(--accent), #FF8E53);
+        }
+        .team-member:nth-child(3) .team-member-avatar {
+            background: linear-gradient(135deg, var(--success), #34C759);
+        }
+
+        .team-member h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: var(--text-secondary);
+        }
+
+        /* User Profile */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Hidden sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                flex-direction: column;
+            }
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 2000;
+            transition: all 0.3s ease;
+            max-width: 300px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .notification.error {
+            background: var(--accent);
+            color: white;
+        }
+
+        .notification.info {
+            background: var(--info);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-book"></i> CampusPages
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="books"><i class="fas fa-book-open"></i> Browse Courses</a></li>
+                    <li><a href="#" class="nav-link" data-page="sell"><i class="fas fa-dollar-sign"></i> Sell Your Books</a></li>
+                    <li><a href="#" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About</a></li>
+                </ul>
+            </nav>
+           <div class="auth-buttons">
+    <div class="currency-selector">
+        <label for="currency-select"><i class="fas fa-coins"></i></label>
+        <select id="currency-select">
+            <option value="KSH">KSH</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+        </select>
+    </div>
+    
+    <!-- ADD THIS THEME TOGGLE BUTTON -->
+    <button class="theme-toggle" id="theme-toggle">
+        <i class="fas fa-sun"></i>
+    </button>
+    
+    <div id="auth-buttons-container">
+        <button class="btn btn-outline" id="login-button"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <button class="btn btn-primary" id="register-button"><i class="fas fa-user-plus"></i> Register</button>
+    </div>
+    <div id="user-profile-container" style="display: none;">
+        <div class="user-profile">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <span id="username-display">User</span>
+            <button class="btn btn-outline btn-sm" id="logout-button"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+    <button class="btn btn-accent" id="cart-button">
+        <i class="fas fa-shopping-cart"></i> Cart <span id="cart-count">0</span>
+    </button>
+</div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page-section active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Textbooks Made Easy for Students</h1>
+                <p>Buy, rent, or sell your university textbooks at affordable prices. Find books by your course code and save up to 70% compared to campus bookstores.</p>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search by title, author, ISBN, or course code...">
+                    <button id="search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose CampusPages?</h2>
+                    <p>We're designed specifically for university students with your needs in mind</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-money-bill-wave"></i></div>
+                        <h3>Save Money</h3>
+                        <p>Get up to 70% off on textbooks by buying used or renting</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <h3>Fast Delivery</h3>
+                        <p>Free delivery to your campus within 2 business days</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-recycle"></i></div>
+                        <h3>Sell Back</h3>
+                        <p>Earn cash by selling your old textbooks to other students</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Secure Payment</h3>
+                        <p>Your payments are protected with industry-standard security</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section class="books">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Popular Textbooks</h2>
+                    <p>Browse our collection of new, used, and rental textbooks</p>
+                </div>
+                <div class="filter-bar">
+                    <h3>Filter by:</h3>
+                    <div class="filter-options">
+                        <select id="course-filter">
+                            <option value="all">All Courses</option>
+                            <option value="COM 101">COM 101</option>
+                            <option value="MAT 202">MAT 202</option>
+                            <option value="PHY 150">PHY 150</option>
+                            <option value="ENG 101">ENG 101</option>
+                        </select>
+                        <select id="condition-filter">
+                            <option value="all">All Conditions</option>
+                            <option value="new">New</option>
+                            <option value="used">Used</option>
+                            <option value="rental">Rental</option>
+                        </select>
+                        <select id="seller-filter">
+                            <option value="all">All Sellers</option>
+                            <option value="campuspages">CampusPages</option>
+                            <option value="student">Student Sellers</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="books-grid" id="books-container">
+                    <!-- Books will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Books Page -->
+    <section id="books-page" class="page-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>All Textbooks</h2>
+                <p>Browse our complete collection of textbooks</p>
+            </div>
+            <div class="filter-bar">
+                <h3>Filter by:</h3>
+                <div class="filter-options">
+                    <select id="books-course-filter">
+                        <option value="all">All Courses</option>
+                        <option value="COM 101">COM 101</option>
+                        <option value="MAT 202">MAT 202</option>
+                        <option value="PHY 150">PHY 150</option>
+                        <option value="ENG 101">ENG 101</option>
+                        <option value="CHE 201">CHE 201</option>
+                        <option value="ECO 101">ECO 101</option>
+                    </select>
+                    <select id="books-condition-filter">
+                        <option value="all">All Conditions</option>
+                        <option value="new">New</option>
+                        <option value="used">Used</option>
+                        <option value="rental">Rental</option>
+                    </select>
+                    <select id="books-seller-filter">
+                        <option value="all">All Sellers</option>
+                        <option value="campuspages">CampusPages</option>
+                        <option value="student">Student Sellers</option>
+                    </select>
+                </div>
+            </div>
+            <div class="books-grid" id="all-books-container">
+                <!-- All books will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sell Books Page -->
+    <section id="sell-page" class="page-section">
+        <div class="sell-container">
+            <div class="section-title">
+                <h2>Sell Your Textbooks</h2>
+                <p>Earn money by selling your used textbooks to other students</p>
+            </div>
+            <div class="sell-form">
+                <form id="sell-book-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-title">Book Title *</label>
+                            <input type="text" id="book-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-author">Author *</label>
+                            <input type="text" id="book-author" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-isbn">ISBN</label>
+                            <input type="text" id="book-isbn">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-course">Course Code *</label>
+                            <input type="text" id="book-course" required placeholder="e.g., COM 101">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-condition">Condition *</label>
+                            <select id="book-condition" required>
+                                <option value="">Select Condition</option>
+                                <option value="new">New</option>
+                                <option value="like-new">Like New</option>
+                                <option value="very-good">Very Good</option>
+                                <option value="good">Good</option>
+                                <option value="acceptable">Acceptable</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-price">Price (KSH) *</label>
+                            <input type="number" id="book-price" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-description">Description</label>
+                        <textarea id="book-description" rows="4" placeholder="Describe the book's condition, any highlights, notes, etc."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Photos</label>
+                        <div class="upload-area" id="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload or drag and drop</p>
+                            <p>PNG, JPG, GIF up to 10MB</p>
+                        </div>
+                        <input type="file" id="book-images" multiple accept="image/*" style="display: none;">
+                    </div>
+                    <div class="form-group">
+                        <label for="seller-contact">Contact Information *</label>
+                        <input type="text" id="seller-contact" required placeholder="Email or phone number">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-plus-circle"></i> List My Book for Sale
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about-page" class="page-section">
+        <div class="about-container">
+            <div class="about-section">
+                <h2>About CampusPages</h2>
+                <p>CampusPages was founded in 2023 with a simple mission: to make textbooks affordable and accessible for all university students. We understand the financial burden that expensive textbooks place on students, and we're committed to providing a solution.</p>
+                <p>Our platform connects students who need textbooks with those who have finished using them, creating a sustainable cycle of textbook reuse that benefits everyone. By buying and selling used textbooks, students can save up to 70% compared to buying new books from campus bookstores.</p>
+            </div>
+            
+            <div class="about-section">
+                <h2>My Mission</h2>
+                <p>To reduce the financial burden of education by making textbooks affordable and accessible to all students, while promoting sustainability through the reuse of educational materials.</p>
+            </div>
+            
+            <div class="about-section">
+                <h2>The Team</h2>
+                <div class="team-grid">
+                   
+                    <div class="team-member">
+                        <div class="team-member-avatar">DN</div>
+                        <h3>Douglas Njoroge</h3>
+                        <p>Founder & CEO</p>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="about-section">
+                <h2>Contact Us</h2>
+                <p>Have questions or feedback? We'd love to hear from you!</p>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Your Email</label>
+                        <input type="email" id="contact-email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" rows="5"></textarea>
+                </div>
+                <button class="btn btn-primary">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Page -->
+    <section id="checkout-page" class="page-section">
+        <div class="checkout-container">
+            <div class="section-title">
+                <h2>Checkout</h2>
+                <p>Complete your purchase securely</p>
+            </div>
+            
+            <div class="checkout-steps">
+                <div class="step active" id="step-1">
+                    <div class="step-number">1</div>
+                    <span>Shipping</span>
+                </div>
+                <div class="step" id="step-2">
+                    <div class="step-number">2</div>
+                    <span>Payment</span>
+                </div>
+                <div class="step" id="step-3">
+                    <div class="step-number">3</div>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+            
+            <div class="checkout-grid">
+                <div>
+                    <!-- Shipping Information -->
+                    <div class="checkout-section" id="shipping-section">
+                        <h3><i class="fas fa-shipping-fast"></i> Shipping Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="shipping-first-name">First Name *</label>
+                                <input type="text" id="shipping-first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="shipping-last-name">Last Name *</label>
+                                <input type="text" id="shipping-last-name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-address">Address *</label>
+                            <input type="text" id="shipping-address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="shipping-city">City *</label>
+                                <input type="text" id="shipping-city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="shipping-zip">ZIP Code *</label>
+                                <input type="text" id="shipping-zip" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipping-phone">Phone Number *</label>
+                            <input type="tel" id="shipping-phone" required>
+                        </div>
+                        <button class="btn btn-primary" id="continue-to-payment">Continue to Payment</button>
+                    </div>
+                    
+                    <!-- Payment Information -->
+                    <div class="checkout-section" id="payment-section" style="display: none;">
+                        <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method" data-method="mpesa">
+                                <i class="fas fa-mobile-alt"></i>
+                                <h4>M-Pesa</h4>
+                                <p>Pay with M-Pesa</p>
+                            </div>
+                            <div class="payment-method" data-method="card">
+                                <i class="fas fa-credit-card"></i>
+                                <h4>Credit/Debit Card</h4>
+                                <p>Visa, MasterCard</p>
+                            </div>
+                            <div class="payment-method" data-method="paypal">
+                                <i class="fab fa-paypal"></i>
+                                <h4>PayPal</h4>
+                                <p>Secure online payments</p>
+                            </div>
+                        </div>
+                        
+                        <div id="mpesa-payment" class="payment-details" style="display: none;">
+                            <div class="form-group">
+                                <label for="mpesa-phone">M-Pesa Phone Number *</label>
+                                <input type="tel" id="mpesa-phone" placeholder="07XXXXXXXX">
+                            </div>
+                            <p>You will receive a prompt on your phone to complete the payment.</p>
+                        </div>
+                        
+                        <div id="card-payment" class="payment-details" style="display: none;">
+                            <div class="form-group">
+                                <label for="card-number">Card Number *</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-expiry">Expiry Date *</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvc">CVC *</label>
+                                    <input type="text" id="card-cvc" placeholder="123">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-name">Name on Card *</label>
+                                <input type="text" id="card-name">
+                            </div>
+                        </div>
+                        
+                        <div id="paypal-payment" class="payment-details" style="display: none;">
+                            <p>You will be redirected to PayPal to complete your payment securely.</p>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="continue-to-review">Continue to Review</button>
+                    </div>
+                    
+                    <!-- Order Review -->
+                    <div class="checkout-section" id="review-section" style="display: none;">
+                        <h3><i class="fas fa-clipboard-check"></i> Order Review</h3>
+                        <div id="review-items">
+                            <!-- Order items will be displayed here -->
+                        </div>
+                        <div class="cart-total">
+                            Total: <span id="review-total-price">0.00</span>
+                        </div>
+                        <button class="btn btn-success" id="place-order-btn"><i class="fas fa-lock"></i> Place Order</button>
+                    </div>
+                </div>
+                
+                <div>
+                    <!-- Order Summary -->
+                    <div class="checkout-section">
+                        <h3>Order Summary</h3>
+                        <div id="checkout-items">
+                            <!-- Cart items will be displayed here -->
+                        </div>
+                        <div class="cart-total">
+                            Total: <span id="checkout-total-price">0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Badges -->
+                    <div class="checkout-section">
+                        <h3><i class="fas fa-shield-alt"></i> Secure Checkout</h3>
+                        <p>Your payment information is encrypted and secure.</p>
+                        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+                            <i class="fas fa-lock" style="color: var(--success); font-size: 1.5rem;"></i>
+                            <i class="fab fa-cc-visa" style="color: #1a1f71; font-size: 1.5rem;"></i>
+                            <i class="fab fa-cc-mastercard" style="color: #eb001b; font-size: 1.5rem;"></i>
+                            <i class="fab fa-cc-paypal" style="color: #003087; font-size: 1.5rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <button class="close-cart" id="close-cart">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-total">
+            Total: <span id="cart-total-price">0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkout-button"><i class="fas fa-credit-card"></i> Proceed to Checkout</button>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-sign-in-alt"></i> Login to Your Account</h3>
+            <button class="close-modal" id="close-login">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </div>
+                <p style="text-align: center;">Don't have an account? <a href="#" id="show-register">Register here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-plus"></i> Create an Account</h3>
+            <button class="close-modal" id="close-register">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="register-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="register-first-name">First Name</label>
+                        <input type="text" id="register-first-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-last-name">Last Name</label>
+                        <input type="text" id="register-last-name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Confirm Password</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </div>
+                <p style="text-align: center;">Already have an account? <a href="#" id="show-login">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CampusPages</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                        <li><a href="#"><i class="fas fa-briefcase"></i> Careers</a></li>
+                        <li><a href="#"><i class="fas fa-blog"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+                        <li><a href="#"><i class="fas fa-undo"></i> Returns & Refunds</a></li>
+                        <li><a href="#"><i class="fas fa-percentage"></i> Student Discount</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-cookie"></i> Cookie Policy</a></li>
+                        <li><a href="#"><i class="fas fa-database"></i> Data Protection</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CampusPages. All rights reserved. Designed for University Students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+                // Enhanced CampusPages E-commerce Website
+        // Sample book data with KSH prices
+
+// Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const body = document.body;
+
+        // Check for saved theme preference or default to dark
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+
+        // Set the initial theme
+        if (savedTheme === 'light') {
+            body.classList.add('light-theme');
+            themeIcon.className = 'fas fa-moon';
+            console.log('Initialized with light theme');
+        } else {
+            body.classList.remove('light-theme');
+            themeIcon.className = 'fas fa-sun';
+            console.log('Initialized with dark theme');
+        }
+
+        // Toggle theme when button is clicked
+        themeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-theme')) {
+                // Switch to dark theme
+                body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+                showNotification('Dark mode enabled', 'info');
+                console.log('Switched to dark theme');
+            } else {
+                // Switch to light theme
+                body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+                themeIcon.className = 'fas fa-moon';
+                showNotification('Light mode enabled', 'success');
+                console.log('Switched to light theme');
+            }
+        });
+
+        const books = [
+            {
+                id: 1,
+                title: "Introduction to Computer Science",
+                author: "John Smith",
+                price: 4500,
+                originalPrice: 8900,
+                course: "COM 101",
+                condition: "new",
+                seller: "campuspages",
+                image: "COM101"
+            },
+            {
+                id: 2,
+                title: "Calculus: Early Transcendentals",
+                author: "James Stewart",
+                price: 3250,
+                originalPrice: 12000,
+                course: "MAT 202",
+                condition: "used",
+                seller: "student",
+                image: "MAT202"
+            },
+            {
+                id: 3,
+                title: "University Physics",
+                author: "Hugh D. Young",
+                price: 2875,
+                originalPrice: 9550,
+                course: "PHY 150",
+                condition: "rental",
+                seller: "campuspages",
+                image: "PHY150"
+            },
+            {
+                id: 4,
+                title: "The Norton Anthology of English Literature",
+                author: "Stephen Greenblatt",
+                price: 2499,
+                originalPrice: 7500,
+                course: "ENG 101",
+                condition: "used",
+                seller: "student",
+                image: "ENG101"
+            },
+            {
+                id: 5,
+                title: "Organic Chemistry",
+                author: "Paula Yurkanis Bruice",
+                price: 5225,
+                originalPrice: 15000,
+                course: "CHE 201",
+                condition: "new",
+                seller: "campuspages",
+                image: "CHE201"
+            },
+            {
+                id: 6,
+                title: "Principles of Economics",
+                author: "N. Gregory Mankiw",
+                price: 3500,
+                originalPrice: 11000,
+                course: "ECO 101",
+                condition: "used",
+                seller: "student",
+                image: "ECO101"
+            },
+            {
+                id: 7,
+                title: "Data Structures and Algorithms",
+                author: "Michael T. Goodrich",
+                price: 4800,
+                originalPrice: 9500,
+                course: "COM 201",
+                condition: "new",
+                seller: "campuspages",
+                image: "COM201"
+            },
+            {
+                id: 8,
+                title: "Molecular Biology of the Cell",
+                author: "Bruce Alberts",
+                price: 6200,
+                originalPrice: 13500,
+                course: "BIO 301",
+                condition: "used",
+                seller: "student",
+                image: "BIO301"
+            }
+        ];
+
+        // Currency exchange rates (simplified)
+        const exchangeRates = {
+            KSH: 1,
+            USD: 0.0077,
+            EUR: 0.0071,
+            GBP: 0.0062
+        };
+
+        // Current user state
+        let currentUser = null;
+        let cart = [];
+        let currentCurrency = 'KSH';
+        let currentCheckoutStep = 1;
+        let selectedPaymentMethod = null;
+
+        // DOM Elements
+        const cartButton = document.getElementById('cart-button');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const closeCart = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        const booksContainer = document.getElementById('books-container');
+        const allBooksContainer = document.getElementById('all-books-container');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const checkoutButton = document.getElementById('checkout-button');
+        const loginButton = document.getElementById('login-button');
+        const registerButton = document.getElementById('register-button');
+        const logoutButton = document.getElementById('logout-button');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const closeLogin = document.getElementById('close-login');
+        const closeRegister = document.getElementById('close-register');
+        const showRegister = document.getElementById('show-register');
+        const showLogin = document.getElementById('show-login');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const authButtonsContainer = document.getElementById('auth-buttons-container');
+        const userProfileContainer = document.getElementById('user-profile-container');
+        const usernameDisplay = document.getElementById('username-display');
+        const userAvatar = document.getElementById('user-avatar');
+        const currencySelect = document.getElementById('currency-select');
+        const searchInput = document.getElementById('search-input');
+        const searchButton = document.getElementById('search-button');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageSections = document.querySelectorAll('.page-section');
+        const sellBookForm = document.getElementById('sell-book-form');
+        const uploadArea = document.getElementById('upload-area');
+        const bookImagesInput = document.getElementById('book-images');
+        const checkoutItemsContainer = document.getElementById('checkout-items');
+        const checkoutTotalPrice = document.getElementById('checkout-total-price');
+        const reviewItemsContainer = document.getElementById('review-items');
+        const reviewTotalPrice = document.getElementById('review-total-price');
+        const continueToPayment = document.getElementById('continue-to-payment');
+        const continueToReview = document.getElementById('continue-to-review');
+        const placeOrderBtn = document.getElementById('place-order-btn');
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        const paymentDetails = document.querySelectorAll('.payment-details');
+        const shippingSection = document.getElementById('shipping-section');
+        const paymentSection = document.getElementById('payment-section');
+        const reviewSection = document.getElementById('review-section');
+        const steps = document.querySelectorAll('.step');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            renderBooks();
+            renderAllBooks();
+            updateCart();
+            setupEventListeners();
+            checkLoginStatus();
+        }
+
+        function setupEventListeners() {
+            // Cart functionality
+            cartButton.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartFunc);
+            overlay.addEventListener('click', closeCartFunc);
+            checkoutButton.addEventListener('click', proceedToCheckout);
+            
+            // Authentication
+            loginButton.addEventListener('click', () => openModal(loginModal));
+            registerButton.addEventListener('click', () => openModal(registerModal));
+            closeLogin.addEventListener('click', () => closeModal(loginModal));
+            closeRegister.addEventListener('click', () => closeModal(registerModal));
+            showRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(loginModal);
+                openModal(registerModal);
+            });
+            showLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(registerModal);
+                openModal(loginModal);
+            });
+            loginForm.addEventListener('submit', handleLogin);
+            registerForm.addEventListener('submit', handleRegister);
+            logoutButton.addEventListener('click', handleLogout);
+            
+            // Currency selection
+            currencySelect.addEventListener('change', handleCurrencyChange);
+            
+            // Search functionality
+            searchButton.addEventListener('click', handleSearch);
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') handleSearch();
+            });
+            
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    navigateToPage(page);
+                    
+                    // Update active nav link
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+            
+            // Sell books form
+            sellBookForm.addEventListener('submit', handleSellBook);
+            uploadArea.addEventListener('click', () => bookImagesInput.click());
+            bookImagesInput.addEventListener('change', handleImageUpload);
+            
+            // Checkout process
+            continueToPayment.addEventListener('click', goToPaymentStep);
+            continueToReview.addEventListener('click', goToReviewStep);
+            placeOrderBtn.addEventListener('click', placeOrder);
+            
+            // Payment method selection
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    method.classList.add('selected');
+                    
+                    const paymentType = method.getAttribute('data-method');
+                    selectedPaymentMethod = paymentType;
+                    
+                    paymentDetails.forEach(detail => detail.style.display = 'none');
+                    document.getElementById(`${paymentType}-payment`).style.display = 'block';
+                });
+            });
+            
+            // Filter functionality
+            document.getElementById('course-filter').addEventListener('change', filterBooks);
+            document.getElementById('condition-filter').addEventListener('change', filterBooks);
+            document.getElementById('seller-filter').addEventListener('change', filterBooks);
+            
+            document.getElementById('books-course-filter').addEventListener('change', filterAllBooks);
+            document.getElementById('books-condition-filter').addEventListener('change', filterAllBooks);
+            document.getElementById('books-seller-filter').addEventListener('change', filterAllBooks);
+        }
+
+        // Currency conversion
+        function convertCurrency(amount, fromCurrency, toCurrency) {
+            if (fromCurrency === toCurrency) return amount;
+            return amount * exchangeRates[toCurrency] / exchangeRates[fromCurrency];
+        }
+
+        function formatPrice(price, currency) {
+            const convertedPrice = convertCurrency(price, 'KSH', currency);
+            
+            switch(currency) {
+                case 'KSH':
+                    return `KSh ${convertedPrice.toLocaleString()}`;
+                case 'USD':
+                    return `$${convertedPrice.toFixed(2)}`;
+                case 'EUR':
+                    return `€${convertedPrice.toFixed(2)}`;
+                case 'GBP':
+                    return `£${convertedPrice.toFixed(2)}`;
+                default:
+                    return `KSh ${price.toLocaleString()}`;
+            }
+        }
+
+        function handleCurrencyChange() {
+            currentCurrency = currencySelect.value;
+            renderBooks();
+            renderAllBooks();
+            updateCart();
+        }
+
+        // Book rendering
+        function renderBooks(filteredBooks = books) {
+            booksContainer.innerHTML = '';
+            
+            if (filteredBooks.length === 0) {
+                booksContainer.innerHTML = '<p>No books found matching your criteria.</p>';
+                return;
+            }
+            
+            filteredBooks.slice(0, 6).forEach(book => {
+                const bookCard = createBookCard(book);
+                booksContainer.appendChild(bookCard);
+            });
+        }
+
+        function renderAllBooks(filteredBooks = books) {
+            allBooksContainer.innerHTML = '';
+            
+            if (filteredBooks.length === 0) {
+                allBooksContainer.innerHTML = '<p>No books found matching your criteria.</p>';
+                return;
+            }
+            
+            filteredBooks.forEach(book => {
+                const bookCard = createBookCard(book);
+                allBooksContainer.appendChild(bookCard);
+            });
+        }
+
+        function createBookCard(book) {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'book-card';
+            bookCard.innerHTML = `
+                <div class="book-image">${book.image}</div>
+                <div class="book-details">
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">${book.author}</div>
+                    <div class="book-course">Course: ${book.course}</div>
+                    <div class="book-condition">Condition: ${book.condition}</div>
+                    <div class="book-seller">Seller: ${book.seller === 'campuspages' ? 'CampusPages' : 'Student'}</div>
+                    <div class="book-price">${formatPrice(book.price, currentCurrency)} 
+                        ${book.originalPrice ? `<span class="original-price">${formatPrice(book.originalPrice, currentCurrency)}</span>` : ''}
+                    </div>
+                    <div class="book-actions">
+                        <button class="btn btn-primary btn-sm add-to-cart" data-id="${book.id}">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-outline btn-sm view-details" data-id="${book.id}">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners
+            bookCard.querySelector('.add-to-cart').addEventListener('click', function() {
+                if (!currentUser) {
+                    openModal(loginModal);
+                    return;
+                }
+                const bookId = parseInt(this.getAttribute('data-id'));
+                addToCart(bookId);
+            });
+            
+            bookCard.querySelector('.view-details').addEventListener('click', function() {
+                const bookId = parseInt(this.getAttribute('data-id'));
+                viewBookDetails(bookId);
+            });
+            
+            return bookCard;
+        }
+
+        // Filtering
+        function filterBooks() {
+            const courseFilter = document.getElementById('course-filter').value;
+            const conditionFilter = document.getElementById('condition-filter').value;
+            const sellerFilter = document.getElementById('seller-filter').value;
+            
+            const filteredBooks = books.filter(book => {
+                return (courseFilter === 'all' || book.course === courseFilter) &&
+                       (conditionFilter === 'all' || book.condition === conditionFilter) &&
+                       (sellerFilter === 'all' || book.seller === sellerFilter);
+            });
+            
+            renderBooks(filteredBooks);
+        }
+
+        function filterAllBooks() {
+            const courseFilter = document.getElementById('books-course-filter').value;
+            const conditionFilter = document.getElementById('books-condition-filter').value;
+            const sellerFilter = document.getElementById('books-seller-filter').value;
+            
+            const filteredBooks = books.filter(book => {
+                return (courseFilter === 'all' || book.course === courseFilter) &&
+                       (conditionFilter === 'all' || book.condition === conditionFilter) &&
+                       (sellerFilter === 'all' || book.seller === sellerFilter);
+            });
+            
+            renderAllBooks(filteredBooks);
+        }
+
+        // Search functionality
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            
+            if (query === '') {
+                renderBooks();
+                return;
+            }
+            
+            const filteredBooks = books.filter(book => {
+                return book.title.toLowerCase().includes(query) ||
+                       book.author.toLowerCase().includes(query) ||
+                       book.course.toLowerCase().includes(query);
+            });
+            
+            renderBooks(filteredBooks);
+            showNotification(`Found ${filteredBooks.length} books matching "${query}"`);
+        }
+
+        // Cart functionality
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            const existingItem = cart.find(item => item.id === bookId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...book,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${book.title} added to cart!`);
+        }
+
+        function removeFromCart(bookId) {
+            cart = cart.filter(item => item.id !== bookId);
+            updateCart();
+        }
+
+        function updateQuantity(bookId, change) {
+            const item = cart.find(item => item.id === bookId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity < 1) {
+                    removeFromCart(bookId);
+                } else {
+                    updateCart();
+                }
+            }
+        }
+
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Update cart items
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p>Your cart is empty</p>';
+                cartTotalPrice.textContent = formatPrice(0, currentCurrency);
+                return;
+            }
+            
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">${item.image}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-author">${item.author}</div>
+                        <div class="cart-item-price">${formatPrice(item.price, currentCurrency)} x ${item.quantity} = ${formatPrice(itemTotal, currentCurrency)}</div>
+                        <div class="cart-item-actions">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}">Remove</button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            // Update total price
+            cartTotalPrice.textContent = formatPrice(totalPrice, currentCurrency);
+            
+            // Add event listeners to cart buttons
+            document.querySelectorAll('.decrease').forEach(button => {
+                button.addEventListener('click', function() {
+                    const bookId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(bookId, -1);
+                });
+            });
+            
+            document.querySelectorAll('.increase').forEach(button => {
+                button.addEventListener('click', function() {
+                    const bookId = parseInt(this.getAttribute('data-id'));
+                    updateQuantity(bookId, 1);
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const bookId = parseInt(this.getAttribute('data-id'));
+                    removeFromCart(bookId);
+                });
+            });
+        }
+
+        // Authentication
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation (in a real app, this would be done on the server)
+            if (email && password) {
+                currentUser = {
+                    firstName: email.split('@')[0],
+                    email: email
+                };
+                
+                updateUserInterface();
+                closeModal(loginModal);
+                showNotification(`Welcome back, ${currentUser.firstName}!`);
+            } else {
+                showNotification('Please enter both email and password', 'error');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('register-first-name').value;
+            const lastName = document.getElementById('register-last-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // Simple validation
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (firstName && lastName && email && password) {
+                currentUser = {
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email
+                };
+                
+                updateUserInterface();
+                closeModal(registerModal);
+                showNotification(`Account created successfully! Welcome, ${currentUser.firstName}!`);
+            } else {
+                showNotification('Please fill in all fields', 'error');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            updateUserInterface();
+            showNotification('You have been logged out');
+        }
+
+        function checkLoginStatus() {
+            // Check if user is logged in (in a real app, this would check localStorage or a session)
+            // For demo purposes, we'll assume no one is logged in initially
+            updateUserInterface();
+        }
+
+        function updateUserInterface() {
+            if (currentUser) {
+                authButtonsContainer.style.display = 'none';
+                userProfileContainer.style.display = 'flex';
+                usernameDisplay.textContent = currentUser.firstName;
+                userAvatar.textContent = currentUser.firstName.charAt(0).toUpperCase();
+            } else {
+                authButtonsContainer.style.display = 'flex';
+                userProfileContainer.style.display = 'none';
+            }
+        }
+
+        // Navigation
+        function navigateToPage(page) {
+            pageSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(`${page}-page`).classList.add('active');
+            
+            // Special handling for checkout page
+            if (page === 'checkout') {
+                if (!currentUser) {
+                    openModal(loginModal);
+                    navigateToPage('home');
+                    return;
+                }
+                
+                if (cart.length === 0) {
+                    showNotification('Your cart is empty. Add some items before checking out.', 'error');
+                    navigateToPage('home');
+                    return;
+                }
+                
+                renderCheckoutItems();
+                resetCheckoutSteps();
+            }
+            
+            // Scroll to top when navigating
+            window.scrollTo(0, 0);
+        }
+
+        // Checkout process
+        function proceedToCheckout() {
+            if (!currentUser) {
+                openModal(loginModal);
+                return;
+            }
+            
+            if (cart.length === 0) {
+                showNotification('Your cart is empty. Add some items before checking out.', 'error');
+                return;
+            }
+            
+            closeCartFunc();
+            navigateToPage('checkout');
+        }
+
+        function renderCheckoutItems() {
+            checkoutItemsContainer.innerHTML = '';
+            reviewItemsContainer.innerHTML = '';
+            
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                
+                const checkoutItem = document.createElement('div');
+                checkoutItem.className = 'cart-item';
+                checkoutItem.innerHTML = `
+                    <div class="cart-item-image">${item.image}</div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.title}</div>
+                        <div class="cart-item-author">${item.author}</div>
+                        <div class="cart-item-price">${formatPrice(item.price, currentCurrency)} x ${item.quantity}</div>
+                    </div>
+                `;
+                
+                checkoutItemsContainer.appendChild(checkoutItem.cloneNode(true));
+                reviewItemsContainer.appendChild(checkoutItem);
+            });
+            
+            checkoutTotalPrice.textContent = formatPrice(totalPrice, currentCurrency);
+            reviewTotalPrice.textContent = formatPrice(totalPrice, currentCurrency);
+        }
+
+        function resetCheckoutSteps() {
+            currentCheckoutStep = 1;
+            steps.forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index === 0) step.classList.add('active');
+            });
+            
+            shippingSection.style.display = 'block';
+            paymentSection.style.display = 'none';
+            reviewSection.style.display = 'none';
+        }
+
+        function goToPaymentStep() {
+            // Validate shipping form
+            const shippingForm = document.getElementById('shipping-section');
+            const inputs = shippingForm.querySelectorAll('input[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value) {
+                    isValid = false;
+                    input.style.borderColor = 'var(--accent)';
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+            
+            if (!isValid) {
+                showNotification('Please fill in all required shipping information', 'error');
+                return;
+            }
+            
+            currentCheckoutStep = 2;
+            updateCheckoutSteps();
+            shippingSection.style.display = 'none';
+            paymentSection.style.display = 'block';
+        }
+
+        function goToReviewStep() {
+            if (!selectedPaymentMethod) {
+                showNotification('Please select a payment method', 'error');
+                return;
+            }
+            
+            // Validate payment details based on selected method
+            let isValid = true;
+            
+            if (selectedPaymentMethod === 'mpesa') {
+                const mpesaPhone = document.getElementById('mpesa-phone');
+                if (!mpesaPhone.value) {
+                    isValid = false;
+                    mpesaPhone.style.borderColor = 'var(--accent)';
+                }
+            } else if (selectedPaymentMethod === 'card') {
+                const cardInputs = document.querySelectorAll('#card-payment input');
+                cardInputs.forEach(input => {
+                    if (!input.value) {
+                        isValid = false;
+                        input.style.borderColor = 'var(--accent)';
+                    }
+                });
+            }
+            
+            if (!isValid) {
+                showNotification('Please fill in all required payment information', 'error');
+                return;
+            }
+            
+            currentCheckoutStep = 3;
+            updateCheckoutSteps();
+            paymentSection.style.display = 'none';
+            reviewSection.style.display = 'block';
+        }
+
+        function updateCheckoutSteps() {
+            steps.forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                
+                if (index + 1 < currentCheckoutStep) {
+                    step.classList.add('completed');
+                } else if (index + 1 === currentCheckoutStep) {
+                    step.classList.add('active');
+                }
+            });
+        }
+
+        function placeOrder() {
+            // Simulate order processing
+            showNotification('Processing your order...', 'info');
+            
+            setTimeout(() => {
+                // Calculate total
+                const totalPrice = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                
+                // Show success message
+                showNotification(`Order placed successfully! Total: ${formatPrice(totalPrice, currentCurrency)}`, 'success');
+                
+                // Clear cart
+                cart = [];
+                updateCart();
+                
+                // Redirect to home page
+                navigateToPage('home');
+                
+                // Update navigation
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                document.querySelector('[data-page="home"]').classList.add('active');
+            }, 2000);
+        }
+
+        // Sell books functionality
+        function handleSellBook(e) {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                openModal(loginModal);
+                return;
+            }
+            
+            // Get form values
+            const title = document.getElementById('book-title').value;
+            const author = document.getElementById('book-author').value;
+            const isbn = document.getElementById('book-isbn').value;
+            const course = document.getElementById('book-course').value;
+            const condition = document.getElementById('book-condition').value;
+            const price = parseFloat(document.getElementById('book-price').value);
+            const description = document.getElementById('book-description').value;
+            const contact = document.getElementById('seller-contact').value;
+            
+            // Create new book object
+            const newBook = {
+                id: books.length + 1,
+                title,
+                author,
+                price,
+                course,
+                condition,
+                seller: 'student',
+                image: course.replace(/\s+/g, ''),
+                description,
+                contact
+            };
+            
+            // Add to books array (in a real app, this would be sent to a server)
+            books.push(newBook);
+            
+            // Reset form
+            sellBookForm.reset();
+            
+            // Show success message
+            showNotification('Your book has been listed for sale!');
+            
+            // Update books display
+            renderAllBooks();
+        }
+
+        function handleImageUpload() {
+            const files = bookImagesInput.files;
+            if (files.length > 0) {
+                uploadArea.innerHTML = `
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    <p>${files.length} file(s) selected</p>
+                `;
+            }
+        }
+
+        // Book details view (simplified)
+        function viewBookDetails(bookId) {
+            const book = books.find(b => b.id === bookId);
+            alert(`Book Details:\n\nTitle: ${book.title}\nAuthor: ${book.author}\nCourse: ${book.course}\nCondition: ${book.condition}\nPrice: ${formatPrice(book.price, currentCurrency)}`);
+        }
+
+        // Modal functions
+        function openModal(modal) {
+            modal.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modal) {
+            modal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cart functions
+        function openCart() {
+            cartSidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCartFunc() {
+            cartSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.padding = '12px 20px';
+            notification.style.borderRadius = '4px';
+            notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            notification.style.zIndex = '2000';
+            notification.style.transition = 'all 0.3s ease';
+            notification.style.maxWidth = '300px';
+            
+            // Set color based on type
+            if (type === 'success') {
+                notification.style.backgroundColor = 'var(--success)';
+                notification.style.color = 'white';
+            } else if (type === 'error') {
+                notification.style.backgroundColor = 'var(--accent)';
+                notification.style.color = 'white';
+            } else {
+                notification.style.backgroundColor = 'var(--info)';
+                notification.style.color = 'white';
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+    </script>
+</body>
+</html>
